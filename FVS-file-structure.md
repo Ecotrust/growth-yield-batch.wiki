@@ -80,7 +80,7 @@ pn_CT60
 ## Calcs
 
 ```
-Strategy                                          Rx          Stands        Variants       Total runs
+Strategy                                          Rx          Stands        Variants       Total folders/keys
 Strategy 1 (One key per Rx * Stand)               19          18,324        --             348,156
 Strategy 2 (One key per Rx * Variant)             19          --            7              133
 ```
