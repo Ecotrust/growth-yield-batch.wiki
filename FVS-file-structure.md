@@ -76,3 +76,12 @@ pn_CT60
 * Long running processes, slow iteration time
 * More difficult to detect subtle failures
 * Harder to organize output files
+
+## Calcs
+
+```
+Strategy                                          Rx          Stands        Variants       Total runs
+Strategy 1 (One key per Rx * Stand)               19          18,324        --             348,156
+Strategy 2 (One key per Rx * Variant)             19          --            7              133
+```
+
