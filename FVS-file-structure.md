@@ -5,11 +5,13 @@ In order to batch process runs with this system, it's important that the input f
 #### Every variant and prescription need pre-defined ID numbers
 
 Variants
+
 1. Pacific Northwest
 2. Klamath
 3. ...
 
 Rx
+
 1. Grow only
 2. 40 year industrial
 3 ...
