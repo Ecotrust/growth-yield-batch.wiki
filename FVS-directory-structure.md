@@ -9,7 +9,7 @@ Everything need pre-defined unique identifiers
 * **Stand ids** will be the Condition ID used as the representative plot
 * Offsets are handled automatically; don't worry about them
 
-## File Structure (strategy 1)
+## Data Directory Structure (strategy 1)
 **One key per Rx and Stand**
 
 ```
@@ -38,7 +38,7 @@ Example:
 * Lots of small processes to manage; QC issues
 * Overall speed hit due to overhead time of each run (?)
 
-## File Structure (strategy 2)
+## Data Directory Structure (strategy 2)
 **One key per Rx and Variant**. Each key would reference *all* of the stands in that variant.
 
 ```
