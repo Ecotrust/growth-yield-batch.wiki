@@ -2,25 +2,77 @@ In order to batch process runs with this system, it's important that the input f
 
 ## Unique naming/ID conventions
 
-#### Every variant and prescription need pre-defined ID numbers
+Everything need pre-defined unique identifiers
 
-Variants
+* **Variants** will be the fvs code used in the .exe file (ie FVSpn.exe = pacific northwest = "pn" )
+* **Rxs** will should have an easily recognizable nomanclature (ie 60 year rotation with commercial thin = CT60 )
+* **Stand ids** will be the Condition ID used as the representative plot
+* Offsets are handled automatically; don't worry about them
 
-1. Pacific Northwest
-2. Klamath
-3. ...
+## File Structure (strategy 1)
+**One key per Rx and Stand**
 
-Rx
+```
+{{Condition ID}}_{{Rx ID}}
+   |---- {{Condition ID}}_{{Rx ID}}_original.key
+   |---- {{Condition ID}}.fvs
+   |---- {{Condition ID}}_{{Rx ID}}.variant     <= this file contains the variant code to be used
+```
 
-1. Grow only
-2. 40 year industrial
-3 ...
+Example:
 
-#### Every stand needs a unique numeric ID
-Stand ids == Condition ID used as the representative plot
+```
+1332_CT60
+   |---- 1332_CT60_original.key
+   |---- 1332.fvs
+   |---- 1332_CT60.variant 
+```
 
-#### Offsets
-Offsets are handled automatically; don't worry about them
+### Pros
 
-## File Structure
+* Small, fast, self contained runs
+* Output files (ex: alt_cut_vol.txt, etc) will be 1:1 with stands
 
+### Cons
+
+* Lots of small processes to manage; QC issues
+* Overall speed hit due to overhead time of each run (?)
+
+## File Structure (strategy 2)
+**One key per Rx and Variant**. Each key would reference *all* of the stands in that variant.
+
+```
+{{Variant}}_{{Rx ID}}
+   |---- {{Variant}}_{{Rx ID}}_original.key
+   |---- {{Variant}}_{{Rx ID}}.variant     <= superflous but necessary for consistency
+   |---- {{Condition ID}}.fvs
+   |---- {{Condition ID}}.fvs
+   |---- ...
+   |---- {{Condition ID}}.fvs
+```
+
+Example:
+
+```
+pn_CT60
+   |---- pn_CT60_original.key
+   |---- pn_CT60.variant 
+   |---- 1332.fvs
+   |---- 1337.fvs
+   |---- ...
+   |---- 6056.fvs
+```
+
+### Pros
+
+* Fewer processes to manage, easier to manually QC
+* Faster due to less overhead
+* Easier to parrallelize
+* Easier maintenance of input files
+
+#### Cons
+
+* Output files (ex: alt_cut_vol.txt, etc) will be 1:Many with stands
+* Long running processes, slow iteration time
+* More difficult to detect subtle failures
+* Harder to organize output files
