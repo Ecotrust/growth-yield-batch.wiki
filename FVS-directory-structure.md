@@ -7,7 +7,7 @@ Everything need pre-defined unique identifiers
 * **Variants** will be the fvs code used in the .exe file (ie FVSpn.exe = pacific northwest = "pn" )
 * **Rxs** will should have an easily recognizable nomanclature (ie 60 year rotation with commercial thin = CT60 )
 * **Stand ids** will be the Condition ID used as the representative plot
-* Offsets are handled automatically; don't worry about them
+* **Offsets** are handled automatically *if* there is the appropriate line in the keyfile (`Offset = ___`)
 
 ## Data Directory Structure (strategy 1)
 **One key per Rx and Stand**
