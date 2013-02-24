@@ -75,11 +75,40 @@ pn_CT60
 * More difficult to detect subtle failures
 * Harder to organize output files
 
+
+## Data Directory Structure (strategy 3)
+**One key per Stand**. Each key would be run under a single variant and reference *all* of the prescriptions for that variant. Effectively would be running multiple stands with the same treelists but different rxs all stuffed into a single key file.
+
+```
+{{Condition ID}}
+   |---- {{Condition ID}}_original.key  <= Would contain multiple stands, each a copy of the condition ID with different Rx applied.
+   |---- {{Condition ID}}.variant     
+   |---- {{Condition ID}}.fvs
+```
+
+Example:
+
+```
+1332
+   |---- 1332.key
+   |---- 1332.variant 
+   |---- 1332.fvs
+```
+
+### Pros
+
+* All the condition related info in one place.
+
+#### Cons
+
+* Prepping FVS files?
+
 ## Calcs
 
 ```
 Strategy                                          Rx          Stands        Variants       Total directories
 Strategy 1 (One key per Rx * Stand)               19          18,324        --             348,156
 Strategy 2 (One key per Rx * Variant)             19          --            7              133
+Strategy 3 (One key per Stand)                    --          18,324        --             18,324
 ```
 
