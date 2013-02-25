@@ -114,3 +114,22 @@ Strategy 2 (One key per Rx * Variant)             19          --            7   
 Strategy 3 (One key per Stand)                    --          18,324        --             18,324
 ```
 
+## Batch runs
+
+Each *data directory* will contain one and only one _original.key file. 
+
+The batch processing system will be set up to accept a *batch directory* which contains multiple *data directories*
+
+Example:
+
+```
+BatchRun1
+  |-- 6056_CT60
+       |---- 6056_CT60_original.key
+       |---- 6056.fvs
+       |---- 6056_CT60.variant 
+  |-- 1332_CT60
+       |---- 1332_CT60_original.key
+       |---- 1332.fvs
+       |---- 1332_CT60.variant 
+```
