@@ -108,7 +108,7 @@ Example:
 ## Calcs
 
 ```
-Strategy                                          Rx          Stands        Variants       Total directories
+Strategy                                          Rx          Stands        Variants       Total data directories
 Strategy 1 (One key per Rx * Stand)               19          18,324        --             348,156
 Strategy 2 (One key per Rx * Variant)             19          --            7              133
 Strategy 3 (One key per Stand)                    --          18,324        --             18,324
