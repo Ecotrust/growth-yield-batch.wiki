@@ -1,4 +1,4 @@
-In order to batch process runs with this system, it's important that the input files conform to this file structure outlined below... [Work in progress; three potential strategies outlined below]
+In order to batch process runs with this system, it's important that the input files conform to this file structure outlined below... *Work in progress; three potential strategies outlined below*
 
 ## Naming requirements
 
