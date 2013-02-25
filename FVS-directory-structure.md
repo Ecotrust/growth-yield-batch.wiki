@@ -2,6 +2,8 @@ In order to batch process runs with this system, it's important that the input f
 
 ## Naming requirements
 
+All names should be alphanumeric (no spaces, dashes, underscores, etc)
+
 * **Variants** will be the fvs code used in the .exe file (ie FVSpn.exe = pacific northwest = "pn" )
 * **Rxs** will should have an easily recognizable nomanclature (ie 60 year rotation with commercial thin = CT60 )
 * **Stand ids** will be the Condition ID used as the representative plot
