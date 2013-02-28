@@ -1,5 +1,7 @@
 In order to batch process runs with this system, it's important that the input files conform to this file structure outlined below... *Work in progress; three potential strategies outlined below*
 
+# WE WILL USE STRATEGY 1... 2&3 are here for reference only
+
 ## Naming requirements
 
 All names should be alphanumeric (no spaces, dashes, underscores, etc)
