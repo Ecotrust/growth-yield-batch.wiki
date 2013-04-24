@@ -1,3 +1,12 @@
+# FOR REFERENCE ONLY, DETAILS HAVE CHANGED SIGNIFICANTLY, SEE README for current docs
+
+
+
+***
+
+
+
+
 In order to batch process runs with this system, it's important that the input files conform to this file structure outlined below... *Work in progress; three potential strategies outlined below*
 
 # WE WILL USE STRATEGY 1... 2&3 are here for reference only
