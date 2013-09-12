@@ -1,3 +1,11 @@
 ```
-vagrant halt && vagrant up && fab dev restart_services && fab dev run_test_batch
+vagrant up
+fab dev restart_services
 ```
+
+The processed IDB plots, ready to be batch processed by variant:
+
+```
+\\terra\gis\projects\projects2011\LandOwnerTools\util\scripts\Dave Walters Deliverables\20130529\prepped_20130703
+```
+
