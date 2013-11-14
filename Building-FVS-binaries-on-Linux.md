@@ -6,7 +6,7 @@ svn checkout https://open-fvs.googlecode.com/svn/trunk open-fvs
 #cd open-fvs/bin
 
 svn checkout https://open-fvs.googlecode.com/svn/branches/dev open-fvs-dev
-cd open-fvs-dev
+cd open-fvs-dev/bin
 ```
 
 EDIT `makefile`
