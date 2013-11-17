@@ -24,12 +24,5 @@ Compile
 ```
 make clean
 
-make FVSpnc
-make FVSwcc
-make FVSecc
-make FVSbmc
-make FVScac
-make FVSsoc
-
-sudo cp FVSpnc FVSwcc FVSecc FVSbmc FVScac FVSsoc /usr/local/bin/
+make FVSpnc && make FVSwcc && make FVSecc && make FVSbmc && make FVScac && make FVSsoc && sudo cp FVSpnc FVSwcc FVSecc FVSbmc FVScac FVSsoc /usr/local/bin/
 ```
