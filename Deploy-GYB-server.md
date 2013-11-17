@@ -33,7 +33,7 @@ Adjust celery workers and restart
     sudo vi /etc/default/celeryd
     # 3 workers, concurrency=10
 
-set up a projects directory at `~/projects (symlink to `/storage/gyb_projects`)
+set up a projects directory at `~/projects` (symlink to `/storage/gyb_projects`)
     
 project directory must be writable by celery group
 
