@@ -1,6 +1,6 @@
 ```
 sudo apt-get install gfortran cmake unixodbc-dev subversion
-cd ~
+cd /usr/local/src
 
 svn checkout https://open-fvs.googlecode.com/svn/trunk open-fvs
 #cd open-fvs/bin
