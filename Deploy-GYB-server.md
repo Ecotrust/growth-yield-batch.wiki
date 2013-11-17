@@ -1,0 +1,33 @@
+    ## log in as ubuntu
+    # sudo useradd ubuntu -s /bin/bash -g sudo -m
+    # sudo passwd ubuntu
+    # sudo su ubutnu
+    sudo apt-get update
+    sudo apt-get upgrade
+    sudo apt-get install git puppet xfsprogs htop atop sysstat mdadm -y
+
+    sudo mkdir /usr/local/apps
+    sudo chown ubuntu /usr/local/apps
+    sudo chown ubuntu /usr/local/src
+    cd /usr/local/apps/
+    git clone https://github.com/Ecotrust/growth-yield-batch.git
+    cd /usr/local/apps/growth-yield-batch
+
+    ## instead of apply_AWS_puppet.sh, groups, users, number of workers - to variables
+    ## borrow ideas from forest planner
+
+    sudo facter_user=ubuntu facter_group=ubuntu puppet apply \
+          --templatedir=/usr/local/apps/growth-yield-batch/puppet/manifests/files \
+          --modulepath=/usr/local/apps/growth-yield-batch/puppet/modules \
+          /usr/local/apps/growth-yield-batch/puppet/manifests/gybatch.pp
+
+    # install open-fvs per wiki
+    # celery workers to 32?
+    # set up fabric hardcoded to local IP, fabric status cmd
+
+    # set up a projects directory at ~/projects (symlink to /storage/gyb_projects)
+    
+    # project directory must be writable by celery group
+    cd ~/projects
+    mkdir my_gyb_project
+    chgrp -R celery my_gyb_project
