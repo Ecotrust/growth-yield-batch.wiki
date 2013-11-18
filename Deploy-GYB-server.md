@@ -2,13 +2,13 @@ log in as ubuntu
 
     sudo useradd ubuntu -s /bin/bash -g sudo -m
     sudo passwd ubuntu
-    sudo su ubutnu
+    sudo su ubuntu
 
 initial updates and stuff
 
     sudo apt-get update
     sudo apt-get upgrade
-    sudo apt-get install git puppet xfsprogs htop atop sysstat mdadm -y
+    sudo apt-get install git puppet xfsprogs htop atop sysstat -y
 
 Get the code
 
