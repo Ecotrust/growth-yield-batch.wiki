@@ -1,8 +1,8 @@
 log in as ubuntu
 
-    # sudo useradd ubuntu -s /bin/bash -g sudo -m
-    # sudo passwd ubuntu
-    # sudo su ubutnu
+    sudo useradd ubuntu -s /bin/bash -g sudo -m
+    sudo passwd ubuntu
+    sudo su ubutnu
 
 initial updates and stuff
 
