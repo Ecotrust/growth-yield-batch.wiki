@@ -23,3 +23,5 @@ python /e/git/growth-yield-batch/scripts/csv2sqlite.py Make_FVS_Treelist_Query.c
 ```
 CREATE INDEX gnn_fcid_idx ON treelist(GNN_FCID);
 ```
+
+* Edit and run `prep_gyb.py`
