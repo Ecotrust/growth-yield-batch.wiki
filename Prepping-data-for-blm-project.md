@@ -1,3 +1,6 @@
+
+## Initial Prep
+
 * Using QGIS, Export shp to sqlite as stands.sqlite and rename to master.sqlite
 
 * Copy fvs climate data to master database
@@ -25,3 +28,22 @@ CREATE INDEX gnn_fcid_idx ON treelist(GNN_FCID);
 ```
 
 * Edit and run `prep_gyb.py`
+
+## Run Growth&Yield Batch
+
+within the batch project directory, create an `rx` directory and copy over from allrxs. Don't forget the `rx\includes` directory
+
+build keys
+
+batch fvs
+
+copy fvsaggregate table to master
+
+## Run Scheduler
+
+run it
+
+copy optimal rxs to sqlite
+
+
+
