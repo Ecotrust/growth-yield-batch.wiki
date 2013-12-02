@@ -39,10 +39,15 @@ batch fvs
 copy fvsaggregate table to master
 
 ```
-sqlite3 master.db
+sqlite3 master.sqlite
 ATTACH 'PN1A/final/data.db' AS D; 
 -- confirm
 .databases
+
+-- Create the table
+CREATE TABLE fvsaggregate AS SELECT * FROM D.trees_fvsaggregate;
+
+-- If you want to merge the data to an existing table, there is also an INSERT
 INSERT INTO fvsaggregate SELECT * FROM D.trees_fvsaggregate;
 ```
 
