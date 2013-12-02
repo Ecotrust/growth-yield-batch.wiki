@@ -65,9 +65,14 @@ CREATE INDEX idx_fvs ON fvsaggregate ("var", "rx", "cond", "site", "climate", "o
 
 ## Run Scheduler
 
-run it
+Copy `harvest-scheduler/example_scheduler_run.py` to your local dir and modify accordingly
+
+Run it, "calibrate" it, rinse, repeat
 
 copy optimal rxs to sqlite
+```
+python /e/git/growth-yield-batch/scripts/csv2sqlite.py __stands_rx.csv master.sqlite optimalrx
+```
 
 
 
