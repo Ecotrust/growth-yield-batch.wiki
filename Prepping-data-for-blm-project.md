@@ -75,4 +75,22 @@ python /e/git/growth-yield-batch/scripts/csv2sqlite.py __stands_rx.csv master.sq
 ```
 
 
+## Query it
 
+Query sqlite db (this is slow, need to optimize indexes)
+```
+SELECT fvs.year, fvs.climate, sum(calc_carbon)
+FROM fvsaggregate AS fvs
+JOIN optimalrx AS opt
+ON fvs.cond = opt.stand
+WHERE calc_carbon IS NOT NULL
+AND opt.rx = fvs.rx
+AND opt.offset = fvs.offset
+GROUP BY fvs.year, fvs.climate
+```
+
+Output to csv and graph in R
+```
+d <- read.csv("output.csv")
+ggplot(data=d, aes(x=year, y=carbon, group=climate, color=climate)) + geom_line()
+```
