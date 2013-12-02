@@ -51,6 +51,18 @@ CREATE TABLE fvsaggregate AS SELECT * FROM D.trees_fvsaggregate;
 INSERT INTO fvsaggregate SELECT * FROM D.trees_fvsaggregate;
 ```
 
+
+Create indexes
+```
+CREATE INDEX idx_fvsaggregate_var ON fvsaggregate (var);
+CREATE INDEX idx_fvsaggregate_year ON fvsaggregate (year);
+CREATE INDEX idx_fvsaggregate_cond ON fvsaggregate (cond);
+CREATE INDEX idx_fvsaggregate_rx ON fvsaggregate (rx);
+CREATE INDEX idx_fvsaggregate_climate ON fvsaggregate (climate);
+CREATE INDEX idx_fvsaggregate_offset ON fvsaggregate ("offset");
+CREATE INDEX idx_fvs ON fvsaggregate ("var", "rx", "cond", "site", "climate", "offset");
+```
+
 ## Run Scheduler
 
 run it
