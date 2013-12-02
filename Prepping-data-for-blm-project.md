@@ -65,6 +65,8 @@ CREATE INDEX idx_fvs ON fvsaggregate ("var", "rx", "cond", "site", "climate", "o
 
 ## Run Scheduler
 
+*Important note: the scheduler only optimizes on a single climate scenario*
+
 Copy `harvest-scheduler/example_scheduler_run.py` to your local dir and modify accordingly
 
 Run it, "calibrate" it, rinse, repeat
