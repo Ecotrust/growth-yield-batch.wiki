@@ -1,4 +1,3 @@
-
 ## Initial Prep
 
 * Using QGIS, Export shp to sqlite as stands.sqlite and rename to master.sqlite
@@ -38,6 +37,20 @@ build keys
 batch fvs
 
 copy fvsaggregate table to master
+
+```
+sqlite3 atlanta.db(to go into atlanta database)
+Attach allmsa.db. This can be done using the command ATTACH '/mnt/fastaccessDS/core/csv/allmsa.db' AS AM; note that we give the entire path of the database to be attached.
+check the database list using sqlite> .databases you can see the output as
+
+seq name file
+
+0 main /mnt/fastaccessDS/core/csv/atlanta.db
+2 AM /mnt/fastaccessDS/core/csv/allmsa.db
+
+now you come to your actual target. Use the command 
+INSERT INTO atlanta SELECT * FROM AM.atlanta;
+```
 
 ## Run Scheduler
 
