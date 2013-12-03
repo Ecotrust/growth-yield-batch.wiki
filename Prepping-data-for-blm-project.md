@@ -81,14 +81,20 @@ python /e/git/growth-yield-batch/scripts/csv2sqlite.py __stands_rx.csv master.sq
 
 Query sqlite db (this is slow, need to optimize indexes)
 ```
-SELECT fvs.year, fvs.climate, sum(calc_carbon)
-FROM fvsaggregate AS fvs
-JOIN optimalrx AS opt
-ON fvs.cond = opt.stand
-WHERE calc_carbon IS NOT NULL
-AND opt.rx = fvs.rx
-AND opt.offset = fvs.offset
-GROUP BY fvs.year, fvs.climate
+ CREATE TABLE try1 AS
+        SELECT fvs.year as year, fvs.climate as climate,
+                sum(calc_carbon) as carbon, sum(after_total_ft3) as volume,
+                sum(removed_merch_bdft) as timber, avg(FIREHZD) as fire,
+                avg(NSONEST) as owl
+                -- todo sum(NSONEST + acres)
+        FROM fvsaggregate AS fvs
+        JOIN optimalrx AS opt
+        ON fvs.cond = opt.stand
+        -- todo join with stands to get acres
+        WHERE calc_carbon IS NOT NULL
+        AND opt.rx = fvs.rx
+        AND opt.offset = fvs.offset
+        GROUP BY fvs.year, fvs.climate
 ```
 
 Output to csv and graph in R
