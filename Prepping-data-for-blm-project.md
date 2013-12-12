@@ -2,6 +2,25 @@
 
 * Using QGIS, Export shp to sqlite as stands.sqlite and rename to master.sqlite
 
+Here's the list of fields we need for the stands:
+
+            standid (unique across entire study)
+            elev (zonal median/average)
+            slope (mean, percent)
+            aspect (zonal majority on a classified slope map?)
+            sitecls (numeric site class code  corresponds to a site tree/index combo)
+            acres
+            gnnfcid (zonal majority)
+            location (location or region code, BLM districts have their own 7xx codes)
+            lat (latitude of centroid to 1 decimal place)
+            habitat (plant association or habitat code, variant specific)
+            batch (a code by which we'll divide up the FVS runs)
+            rx (a comma-delimited list of valid rx numbers; leave blank for now and we can fill in later based on `mgmtgroup`)
+            variant (Medford and Lakeview still TBD)
+            district
+            blmra
+            mgmtgroup (allrx, limitedrx, or growonly)
+
 * Copy fvs climate data to master database
     
 ```
