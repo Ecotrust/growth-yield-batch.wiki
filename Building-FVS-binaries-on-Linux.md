@@ -2,11 +2,8 @@
 sudo apt-get install gfortran cmake unixodbc-dev subversion
 cd /usr/local/src
 
-svn checkout https://open-fvs.googlecode.com/svn/trunk open-fvs
-#cd open-fvs/bin
-
-svn checkout https://open-fvs.googlecode.com/svn/branches/dev open-fvs-dev
-cd open-fvs-dev/bin
+svn checkout https://open-fvs.googlecode.com/svn open-fvs
+cd open-fvs/trunk/bin
 ```
 
 EDIT `makefile`
@@ -24,5 +21,10 @@ Compile
 ```
 make clean
 
-make FVSpnc && make FVSwcc && make FVSecc && make FVSbmc && make FVScac && make FVSsoc && sudo cp FVSpnc FVSwcc FVSecc FVSbmc FVScac FVSsoc /usr/local/bin/
+make FVSpnc && make FVSwcc && make FVSecc && make FVSbmc && make FVScac && make FVSsoc && make FVSncc && sudo cp FVSpnc FVSwcc FVSecc FVSbmc FVScac FVSsoc FVSncc /usr/local/bin/
+```
+
+or if you want to compile everything blazing fdast on multicores
+```
+make -j 32 && sudo cp FVS*c /usr/local/bin
 ```
