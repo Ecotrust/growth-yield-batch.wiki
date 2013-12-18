@@ -6,6 +6,7 @@
 Here's the list of fields we need for the stands:
 ```
 Shapefile	Database	Notes
+---------	--------	-----
 PrjID		standid		unique across study area
 MEAN_1		elev		meters, mean
  		slope		median/mean
