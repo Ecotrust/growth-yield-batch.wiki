@@ -6,10 +6,6 @@
 cp stands.sqlite master.sqlite
 ```
 
-* Change field names on stands table to match
-
-
-
 ##### Attributes for BLM stands
 Here's the list of fields we need for the stands:
 ```
@@ -32,6 +28,11 @@ DIST_NAME	district
  		blmra		resource area
 commname	mgmtgroup	BLM, NSOW, Exclusion/GrowOnly
 ```
+
+* Change field names on stands table to match
+
+* Fill in rx based on mgmt group (e.g. Exclusion gets a '1', NSOW gets a '1,3,4', everything else = blank)
+
 
 * Import treelist and climate
 ```
