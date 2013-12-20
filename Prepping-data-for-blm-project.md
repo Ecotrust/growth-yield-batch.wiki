@@ -31,8 +31,9 @@ commname	mgmtgroup	BLM, NSOW, Exclusion/GrowOnly
 
 * Change field names on stands table to match
 
-* Fill in rx based on mgmt group (e.g. Exclusion gets a '1', NSOW gets a '1,3,4', everything else = blank)
+* Fill in `rx` based on mgmt group (e.g. Exclusion gets a '1', NSOW gets a '1,3,4', everything else = blank)
 
+* fill in `batch` (all or some sort of stratified random sampling)
 
 * Import treelist and climate
 ```
