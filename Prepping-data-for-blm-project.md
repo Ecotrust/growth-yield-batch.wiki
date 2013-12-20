@@ -1,6 +1,14 @@
 ## Initial Prep
 
-* Using QGIS, Export shp to sqlite as stands.sqlite and rename to master.sqlite
+* Using QGIS, Export shp to sqlite as stands.sqlite
+* Copy to master.sqlite
+```
+cp stands.sqlite master.sqlite
+```
+
+* Change field names on stands table to match
+
+
 
 ## Attributes for BLM stands
 Here's the list of fields we need for the stands:
@@ -25,28 +33,19 @@ DIST_NAME	district
 commname	mgmtgroup	BLM, NSOW, Exclusion/GrowOnly
 ```
 
-* Copy fvs climate data to master database
-    
+* Import treelist and climate
 ```
-python /e/git/growth-yield-batch/scripts/csv2sqlite.py FVSClimAttrs_NoClimateAdded.csv master.sqlite climate
-```
-
-* Using SQLITE Manager:
-   
-```
-CREATE INDEX stand_idx ON climate(StandID);
+python /e/git/growth-yield-batch/scripts/csv2sqlite.py treelists/FVS_GNN_Treelist.csv master.sqlite treelist
+python /e/git/growth-yield-batch/scripts/csv2sqlite.py treelists/FVS_GNN_Snaglist.csv master.sqlite treelist
+python /e/git/growth-yield-batch/scripts/csv2sqlite.py climate/FVSClimAttrs.csv master.sqlite climate
 ```
 
-* Copy FVS treelist to master database (derived from GNN treelive?)
-
+* Create indexes
 ```
-python /e/git/growth-yield-batch/scripts/csv2sqlite.py Make_FVS_Treelist_Query.csv master.sqlite treelist
-```
-
-* Using SQLITE Manager:
-
-```
-CREATE INDEX gnn_fcid_idx ON treelist(GNN_FCID);
+sqlite3 master.sqlite "CREATE INDEX stand_idx ON climate(StandID);"
+sqlite3 master.sqlite "CREATE INDEX scenario_idx ON climate(Scenario);"
+sqlite3 master.sqlite "CREATE INDEX gnn_fcid_idx ON treelist(GNN_FCID);"
+sqlite3 master.sqlite "CREATE INDEX standid_idx ON stands(standid);"
 ```
 
 * Edit and run `prep_gyb.py`
