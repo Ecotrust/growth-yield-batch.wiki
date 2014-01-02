@@ -29,7 +29,11 @@ DIST_NAME	district
 commname	mgmtgrp	        BLM, NSOW, GO (Exclusion/GrowOnly)
 ```
 
-* Change field names on stands table to match
+ Change field names on stands table to match
+
+```
+-- SQL Command?
+```
 
 * Fill in `rx` based on mgmt group and variant (e.g. Exclusion gets a '1', NSOW gets a '1,3,4', everything else = blank) .. use `~/src/growth-yield-batch/scripts/preproc/blm_apply_rxs_to_stands.py`
 
