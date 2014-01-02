@@ -1,9 +1,9 @@
 ## Initial Prep
 
-* Using QGIS, Export shp to sqlite as stands.sqlite
+* Using QGIS, Export shp to sqlite as stands_orig.sqlite
 * Copy to master.sqlite
 ```
-cp stands.sqlite master.sqlite
+cp stands_orig.sqlite master.sqlite
 ```
 
 * Attributes for BLM stands
