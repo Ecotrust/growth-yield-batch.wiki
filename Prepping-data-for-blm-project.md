@@ -31,9 +31,9 @@ commname	mgmtgrp	        BLM, NSOW, GO (Exclusion/GrowOnly)
 
 * Change field names on stands table to match
 
-* Fill in `rx` based on mgmt group and variant (e.g. Exclusion gets a '1', NSOW gets a '1,3,4', everything else = blank)
+* Fill in `rx` based on mgmt group and variant (e.g. Exclusion gets a '1', NSOW gets a '1,3,4', everything else = blank) .. use `~/src/growth-yield-batch/scripts/preproc/blm_apply_rxs_to_stands.py`
 
-* fill in `batch` (all or some sort of stratified random sampling)
+* fill in `batch` (all or some sort of stratified random sampling) ... use `~/src/growth-yield-batch/scripts/preproc/blm_stratified_sampling_batch.py`
 
 * Import treelists and climate
 
