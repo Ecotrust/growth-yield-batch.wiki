@@ -57,7 +57,7 @@ sqlite3 master.sqlite "CREATE INDEX gnn_fcid_idx ON treelist(GNN_FCID);"
 sqlite3 master.sqlite "CREATE INDEX standid_idx ON stands(standid);"
 ```
 
-* Edit and run `prep_gyb.py`
+* Edit and run `prep_gyb.py <batch>` .. where batch is `sample` or `all`
 
 ## Run Growth&Yield Batch
 
