@@ -26,7 +26,7 @@ n/a		rx		LEAVE BLANK FOR NOW (a comma-delimited list of valid rxs)
  		variant 	based on our hand drawn map
 DIST_NAME	district	 
  		blmra		resource area
-commname	mgmtgroup	BLM, NSOW, Exclusion/GrowOnly
+commname	mgmtgrp	        BLM, NSOW, Exclusion/GrowOnly
 ```
 
 * Change field names on stands table to match
