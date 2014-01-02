@@ -68,7 +68,7 @@ SELECT
     aspect as aspect,
     elev as elev,
     gnnfcid as gnnfcid,
-    sitecls as sitecls
+    sitecls as sitecls,
     acres as acres,
     standid as standid,
     location as location,
