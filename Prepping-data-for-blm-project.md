@@ -35,11 +35,14 @@ commname	mgmtgroup	BLM, NSOW, Exclusion/GrowOnly
 
 * fill in `batch` (all or some sort of stratified random sampling)
 
-* Import treelist and climate
+* Import treelists and climate
+
+Treelists can be found at `/g/projects/projects2013/BLMForestTool/Data/Processed/Treelists` and Climate inputs at `/g/projects/projects2013/BLMForestTool/Data/Source/climate/Climate-FVS/GNN_Climate-FVS_Input_Data`
+
 ```
-python /e/git/growth-yield-batch/scripts/csv2sqlite.py treelists/FVS_GNN_Treelist.csv master.sqlite treelist
-python /e/git/growth-yield-batch/scripts/csv2sqlite.py treelists/FVS_GNN_Snaglist.csv master.sqlite treelist
-python /e/git/growth-yield-batch/scripts/csv2sqlite.py climate/FVSClimAttrs.csv master.sqlite climate
+python ~/src/growth-yield-batch/scripts/csv2sqlite.py treelists/FVS_GNN_Treelist.csv master.sqlite treelist
+python ~/src/growth-yield-batch/scripts/csv2sqlite.py treelists/FVS_GNN_Snaglist.csv master.sqlite treelist
+python ~/src/growth-yield-batch/scripts/csv2sqlite.py climate/FVSClimAttrs.csv master.sqlite climate
 ```
 
 * Create indexes
