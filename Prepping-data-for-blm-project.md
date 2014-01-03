@@ -45,6 +45,13 @@ python ~/src/growth-yield-batch/scripts/csv2sqlite.py treelists/FVS_GNN_Snaglist
 python ~/src/growth-yield-batch/scripts/csv2sqlite.py climate/FVSClimAttrs.csv master.sqlite climate
 ```
 
+* Modify DEmtwm from climate data
+```
+UPDATE climate
+SET DEmtwm = 0.000001
+WHERE DEmtwm = 0
+```
+
 * Create indexes
 ```
 sqlite3 master.sqlite "CREATE INDEX stand_idx ON climate(StandID);"
