@@ -50,6 +50,7 @@ python ~/src/growth-yield-batch/scripts/csv2sqlite.py climate/FVSClimAttrs.csv m
 UPDATE climate
 SET DEmtwm = 0.000001
 WHERE DEmtwm = 0
+-- maybe do other DE*
 ```
 
 * Create indexes
