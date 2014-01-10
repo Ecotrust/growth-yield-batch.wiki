@@ -29,11 +29,11 @@ DIST_NAME	district
 commname	mgmtgrp	        BLM, NSOW, GO (Exclusion/GrowOnly)
 ```
 
- Change field names on stands table to match; see `~/src/growth-yield-batch/scripts/preproc/blm_stands_structure.sql`
+ Change field names on stands table to match; see `~/src/growth-yield-batch/scripts/blm/blm_stands_structure.sql`
 
-* Fill in `rx` based on mgmt group and variant (e.g. Exclusion gets a '1', NSOW gets a '1,3,4', everything else = blank) .. use `~/src/growth-yield-batch/scripts/preproc/blm_apply_rxs_to_stands.py`
+* Fill in `rx` based on mgmt group and variant (e.g. Exclusion gets a '1', NSOW gets a '1,3,4', everything else = blank) .. use `~/src/growth-yield-batch/scripts/blm/blm_apply_rxs_to_stands.py`
 
-* fill in `batch` (all or some sort of stratified random sampling) ... use `~/src/growth-yield-batch/scripts/preproc/blm_stratified_sampling_batch.py`
+* fill in `batch` (all or some sort of stratified random sampling) ... use `~/src/growth-yield-batch/scripts/blm/blm_stratified_sampling_batch.py`
 
 * Import treelists and climate
 
@@ -61,7 +61,7 @@ sqlite3 master.sqlite "CREATE INDEX gnn_fcid_idx ON treelist(GNN_FCID);"
 sqlite3 master.sqlite "CREATE INDEX standid_idx ON stands(standid);"
 ```
 
-* Edit and run `prep_gyb.py <batch>` .. where batch is `sample` or `all`
+* Edit and run `blm/prep_gyb.py <batch>` .. where batch is `sample` or `all`
 
 ## Run Growth&Yield Batch
 
