@@ -24,7 +24,7 @@ make clean
 make FVSpnc && make FVSwcc && make FVSecc && make FVSbmc && make FVScac && make FVSsoc && make FVSncc && sudo cp FVSpnc FVSwcc FVSecc FVSbmc FVScac FVSsoc FVSncc /usr/local/bin/
 ```
 
-or if you want to compile everything blazing fdast on multicores
+or if you want to compile everything blazing fast on multicores
 ```
 make -j 32 && sudo cp FVS*c /usr/local/bin
 ```
