@@ -6,7 +6,7 @@ svn checkout https://open-fvs.googlecode.com/svn open-fvs
 cd open-fvs/trunk/bin
 ```
 
-EDIT `makefile`
+*Optional*: EDIT `makefile`
 Add -O2 for optimizations; http://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html
 ```
 # export FFLAGS = $(PIC) -g -Wall -ffpe-trap=invalid,zero -O2
