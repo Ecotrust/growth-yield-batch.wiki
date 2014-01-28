@@ -19,10 +19,10 @@ MEAN_1		elev		meters, mean
 AcreAfter	acres	 
                 gnnfcid 	zonal majority
                 location	3 digit location or region code, based on our hand-drawn map
-LAT		lat	 
-n/a		habitat		LEAVE BLANK FOR NOW (plant association or habitat code)
-n/a		batch 		LEAVE BLANK FOR NOW (a code to divide up the FVS runs)
-n/a		rx		LEAVE BLANK FOR NOW (a comma-delimited list of valid rxs)
+LAT             lat	 
+n/a             habitat		LEAVE BLANK FOR NOW (plant association or habitat code)
+n/a             batch 		LEAVE BLANK FOR NOW (a code to divide up the FVS runs)
+n/a             rx		LEAVE BLANK FOR NOW (a comma-delimited list of valid rxs)
                 variant 	based on our hand drawn map
 DIST_NAME	district	 
                 blmra		resource area
