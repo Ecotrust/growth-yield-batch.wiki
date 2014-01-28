@@ -13,19 +13,19 @@ Shapefile	Database	Notes
 ---------	--------	-----
 PrjID		standid		unique across study area
 MEAN_1		elev		meters, mean
- 		slope		median/mean
- 		aspect		majority based on classified slope map?
- 		sitecls		numeric site class code  corresponds to a site tree/index combo
+                slope		median/mean
+                aspect		majority based on classified slope map?
+                sitecls		numeric site class code  corresponds to a site tree/index combo
 AcreAfter	acres	 
- 		gnnfcid 	zonal majority
- 		location	3 digit location or region code, based on our hand-drawn map
+                gnnfcid 	zonal majority
+                location	3 digit location or region code, based on our hand-drawn map
 LAT		lat	 
 n/a		habitat		LEAVE BLANK FOR NOW (plant association or habitat code)
 n/a		batch 		LEAVE BLANK FOR NOW (a code to divide up the FVS runs)
 n/a		rx		LEAVE BLANK FOR NOW (a comma-delimited list of valid rxs)
- 		variant 	based on our hand drawn map
+                variant 	based on our hand drawn map
 DIST_NAME	district	 
- 		blmra		resource area
+                blmra		resource area
 commname	mgmtgrp	        BLM, NSOW, GO (Exclusion/GrowOnly)
 ```
 
