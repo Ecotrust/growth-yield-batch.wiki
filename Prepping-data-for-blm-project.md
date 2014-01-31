@@ -11,22 +11,22 @@ Here's the list of fields we need for the stands:
 ```
 Shapefile	Database	Notes
 ---------	--------	-----
-PrjID		standid		unique across study area
-MEAN_1		elev		meters, mean
-                slope		median/mean
-                aspect		majority based on classified slope map?
-                sitecls		numeric site class code  corresponds to a site tree/index combo
-AcreAfter	acres	 
-                gnnfcid 	zonal majority
-                location	3 digit location or region code, based on our hand-drawn map
-LAT             lat	 
-n/a             habitat		LEAVE BLANK FOR NOW (plant association or habitat code)
-n/a             batch 		LEAVE BLANK FOR NOW (a code to divide up the FVS runs)
-n/a             rx		LEAVE BLANK FOR NOW (a comma-delimited list of valid rxs)
-                variant 	based on our hand drawn map
-DIST_NAME	district	 
-                blmra		resource area
-commname	mgmtgrp	        BLM, NSOW, GO (Exclusion/GrowOnly)
+PrjID       standid     unique across study area
+AvgElevM    elev        meters, mean
+b_slope     slope       median/mean
+b_aspect    aspect      majority based on classified slope map?
+SiteClass   sitecls     numeric site class code  corresponds to a site tree/index combo
+acres       acres    
+GNN_FCID    gnnfcid     zonal majority
+LocCode     location    3 digit location or region code, based on our hand-drawn map
+LAT         lat  
+--          habitat     LEAVE BLANK FOR NOW (plant association or habitat code)
+--          batch       LEAVE BLANK FOR NOW (a code to divide up the FVS runs)
+--          rx      LEAVE BLANK FOR NOW (a comma-delimited list of valid rxs)
+Variant                variant     based on our hand drawn map
+DIST_NAME   district     
+--          blmra       resource area
+Category    mgmtgrp         BLM, NSOW, GO (Exclusion/GrowOnly)
 ```
 
  Change field names on stands table to match; see `~/src/growth-yield-batch/scripts/blm/blm_stands_structure.sql`
