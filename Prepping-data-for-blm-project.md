@@ -23,7 +23,7 @@ LAT         lat
 --          habitat     LEAVE BLANK FOR NOW (plant association or habitat code)
 --          batch       LEAVE BLANK FOR NOW (a code to divide up the FVS runs)
 --          rx      LEAVE BLANK FOR NOW (a comma-delimited list of valid rxs)
-Variant                variant     based on our hand drawn map
+Variant     variant     based on our hand drawn map
 DIST_NAME   district     
 --          blmra       resource area
 Category    mgmtgrp         BLM, NSOW, GO (Exclusion/GrowOnly)
