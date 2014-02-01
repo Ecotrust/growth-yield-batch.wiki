@@ -12,6 +12,11 @@ Add -O2 for optimizations; http://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.ht
 # export FFLAGS = $(PIC) -g -Wall -ffpe-trap=invalid,zero -O2
 ```
 
+Set to build all variants in CMakeLists.txt
+```
+file(GLOB tobuild FVS*_sourceList.txt)
+```
+
 Build the makefiles
 ```
 cmake -G"Unix Makefiles" .
