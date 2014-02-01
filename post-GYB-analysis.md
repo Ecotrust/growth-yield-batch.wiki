@@ -1,7 +1,3 @@
-
-Post-GYB
-==========
-
 ### fix failures
 
 batch_fvs.py --failures-only
