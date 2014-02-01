@@ -4,7 +4,7 @@
 
 ### Identify and remove stands with *any* failures
 ```
--- should give max of 252 (21 years x 13 climates) good!
+-- should give max of 273 (21 time periods x 13 climates) good!
 SELECT max(n) 
 FROM (SELECT count(*) as n, cond, rx, "offset" 
       FROM trees_fvsaggregate
@@ -15,7 +15,7 @@ SELECT cond
 FROM (SELECT count(*) as cnt, cond, rx, "offset"
       FROM trees_fvsaggregate
       GROUP BY cond, rx, "offset" )
-WHERE cnt < 252
+WHERE cnt < 273
 GROUP BY cond;
 
 -- May be more elegant way to delete them??
