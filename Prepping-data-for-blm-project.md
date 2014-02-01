@@ -29,7 +29,9 @@ DIST_NAME   district
 Category    mgmtgrp         BLM, NSOW, GO (Exclusion/GrowOnly)
 ```
 
- Change field names on stands table to match; see `~/src/growth-yield-batch/scripts/blm/blm_stands_structure.sql`
+* Fix location codes; use only National Forest code. See `scripts/blm/fix_location.sql`
+
+* Change field names on stands table to match; see `~/src/growth-yield-batch/scripts/blm/blm_stands_structure.sql`
 
 * Fill in `rx` based on mgmt group and variant (e.g. Exclusion gets a '1', NSOW gets a '1,3,4', everything else = blank) .. use `~/src/growth-yield-batch/scripts/blm/blm_apply_rxs_to_stands.py`
 
