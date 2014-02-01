@@ -1,6 +1,6 @@
 ### fix failures
 
-batch_fvs.py --failures-only
+`batch_fvs.py --failures-only`
 
 !!!!!!! Need to use plots dir to identify missing instead of relying on .err files
 
