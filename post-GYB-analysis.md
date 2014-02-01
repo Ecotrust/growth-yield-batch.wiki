@@ -1,5 +1,4 @@
 
-
 Post-GYB
 ==========
 
@@ -10,7 +9,7 @@ batch_fvs.py --failures-only
 !!!!!!! Need to use plots dir to identify missing instead of relying on .err files
 
 
-### IDENTIFY AND REMOVE ALL stands with failures
+### Identify and remove stands with *any* failures
 ```
 SELECT count(*), cond, rx, "offset" 
 from trees_fvsaggregate group by cond, rx, "offset"
