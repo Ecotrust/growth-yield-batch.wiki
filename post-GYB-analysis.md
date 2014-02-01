@@ -1,29 +1,26 @@
 ### fix failures
 
-`batch_fvs.py --failures-only`
-
-!!!!!!! Need to use plots dir to identify missing instead of relying on .err files
-
+`batch_fvs.py --failures-only --cores=X`
 
 ### Identify and remove stands with *any* failures
 ```
-SELECT count(*), cond, rx, "offset" 
-from trees_fvsaggregate group by cond, rx, "offset"
+-- should give max of 252 (21 years x 13 climates) good!
+SELECT max(n) 
+FROM (SELECT count(*) as n, cond, rx, "offset" 
+      FROM trees_fvsaggregate
+      GROUP by cond, rx, "offset") t;
 
--- max of 252 (21 years x 13 climates) good!
+-- identify all cond that show up in that list
+SELECT cond
+FROM (SELECT count(*) as cnt, cond, rx, "offset"
+      FROM trees_fvsaggregate
+      GROUP BY cond, rx, "offset" )
+WHERE cnt < 252
+GROUP BY cond;
 
-Select * from (SELECT count(*) as cnt, cond, rx, "offset" from trees_fvsaggregate group by cond, rx, "offset" ) where cnt < 252
-
--- now identify all cond that show up in that list
-
-Select cond
-from (SELECT count(*) as cnt, cond, rx, "offset" from trees_fvsaggregate group by cond, rx, "offset" ) 
-where cnt < 252
-group by cond
-
+-- May be more elegant way to delete them??
 DELETE FROM trees_fvsaggregate
 WHERE cond in (25619, 50225, 55988);
--- May be more elegant way? 
 ```
 
 ### Schedule
