@@ -4,6 +4,8 @@
 
 ### Identify and remove stands with *any* failures
 ```
+create index ix_condrxoff ON trees_fvsaggregate (cond, rx, "offset");
+
 -- should give max of 273 (21 time periods x 13 climates) good!
 SELECT max(n) 
 FROM (SELECT count(*) as n, cond, rx, "offset" 
