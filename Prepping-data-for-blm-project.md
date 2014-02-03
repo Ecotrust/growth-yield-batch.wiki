@@ -104,6 +104,7 @@ CREATE INDEX idx_fvsaggregate_rx ON fvsaggregate (rx);
 CREATE INDEX idx_fvsaggregate_climate ON fvsaggregate (climate);
 CREATE INDEX idx_fvsaggregate_offset ON fvsaggregate ("offset");
 CREATE INDEX idx_fvs ON fvsaggregate ("var", "rx", "cond", "site", "climate", "offset");
+CREATE INDEX idx_yearclim ON fvsaggregate ("year", "climate");
 ```
 
 #### Run summary queries
