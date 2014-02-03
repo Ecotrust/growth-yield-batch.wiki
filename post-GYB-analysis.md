@@ -1,6 +1,6 @@
 ### fix failures
 
-`batch_fvs.py --failures-only --cores=X`
+`batch_fvs.py --fix --cores=X`
 
 ### Identify and remove stands with *any* failures
 ```
@@ -12,7 +12,7 @@ FROM (SELECT count(*) as n, cond, rx, "offset"
       FROM trees_fvsaggregate
       GROUP by cond, rx, "offset") t;
 
--- identify all cond that show up in that list
+-- identify all cond that do not have complete records
 SELECT cond
 FROM (SELECT count(*) as cnt, cond, rx, "offset"
       FROM trees_fvsaggregate
