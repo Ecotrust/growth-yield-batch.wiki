@@ -73,11 +73,10 @@ unbuffer python ~/src/growth-yield-batch/scripts/blm/prep_gyb.py all | tee all.l
 
 within the batch project directory, create an `rx` directory and copy over from allrxs. Don't forget the `rx\includes` directory
 
-build keys
-
-batch fvs
-
-copy fvsaggregate table to master
+* build keys
+* batch fvs
+* see [Quality Control](https://github.com/Ecotrust/growth-yield-batch/wiki/post-GYB-quality-control)
+* copy fvsaggregate table to master
 
 ```
 sqlite3 master.sqlite
