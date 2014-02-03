@@ -2,6 +2,8 @@
 
 `batch_fvs.py --fix --cores=X`
 
+Keep going and debugging until you can ensure that the remaining plots simply are not valid.
+
 ### Identify and remove stands with *any* failures
 ```
 create index ix_condrxoff ON trees_fvsaggregate (cond, rx, "offset");
