@@ -26,11 +26,3 @@ GROUP BY cond;
 DELETE FROM trees_fvsaggregate
 WHERE cond in (25619, 50225, 55988);
 ```
-
-### Schedule
-
-TODO 
-
-### Explore
-Graph of carbon over time for grow only, one line per climate scenario
-
