@@ -75,7 +75,10 @@ within the batch project directory, create an `rx` directory and copy over from 
 
 * build keys
 * batch fvs
+
+## Post-processing
 * see [Quality Control](https://github.com/Ecotrust/growth-yield-batch/wiki/post-GYB-quality-control)
+
 * copy fvsaggregate table to master
 
 ```
@@ -102,6 +105,16 @@ CREATE INDEX idx_fvsaggregate_climate ON fvsaggregate (climate);
 CREATE INDEX idx_fvsaggregate_offset ON fvsaggregate ("offset");
 CREATE INDEX idx_fvs ON fvsaggregate ("var", "rx", "cond", "site", "climate", "offset");
 ```
+
+#### Run summary queries
+
+TODO
+
+    how many stand ids have gnn pixels without treelists
+    how many stands actually have fvsaggregate results
+    counts of stands, gnnfcids, years, cliimate, variant, rx, offset... summary
+    area broken down by mgmtgroup, district
+    output shapefile
 
 ## Run Scheduler
 
