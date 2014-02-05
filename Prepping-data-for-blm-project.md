@@ -119,9 +119,37 @@ TODO
 
 ## Run Scheduler
 
+#### preprocess using sql query
+
+```
+drop table fvs_stands;
+
+create table fvs_stands as 
+	select  
+		total_stand_carbon * acres as carbon,
+		removed_merch_bdft * acres / 1000.0 as timber,
+		NSONEST * acres as owl,
+		removed_merch_bdft * slope * acres / 1000.0 as cost, -- OK as proxy
+	    year,
+	    standid,
+        fvs.rx as rx,
+        "offset",
+	    climate,
+	    acres
+	from fvsaggregate fvs
+	join stands as s
+	on s.standid = fvs.cond
+	WHERE fvs.total_stand_carbon is not null -- should remove any blanks
+	ORDER BY standid, year; 
+
+-- add indexes for year and climate
+create index ix_fvs_stands_rxoff ON fvs_stands (rx, "offset");
+create index ix_fvs_stands_all ON fvs_stands (standid, rx, "offset", climate);
+```
+
 *Important note: the scheduler only optimizes on a single climate scenario*
 
-Copy `harvest-scheduler/example_scheduler_run.py` to your local dir and modify accordingly
+* Copy `harvest-scheduler/example_scheduler_run.py` to your local dir and modify accordingly
 
 Run it, "calibrate" it, rinse, repeat
 
