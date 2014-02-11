@@ -186,6 +186,10 @@ Run it, "calibrate" it, rinse, repeat
 copy optimal rxs to sqlite
 ```
 python /e/git/growth-yield-batch/scripts/csv2sqlite.py __stands_rx.csv master.sqlite optimalrx
+
+# OR
+
+for i in *_stands_rx.csv; do echo $i; csv2sqlite $i ../master.sqlite optimalrx; done
 ```
 
 
