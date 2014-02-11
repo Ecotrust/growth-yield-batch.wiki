@@ -77,7 +77,12 @@ within the batch project directory, create an `rx` directory and copy over from 
 * batch fvs
 
 ## Post-processing
-* see [Quality Control](https://github.com/Ecotrust/growth-yield-batch/wiki/post-GYB-quality-control)
+
+* fix failures
+
+`batch_fvs.py --fix --cores=X`
+
+Keep going and debugging until you can ensure that the remaining plots simply are not valid.
 
 * copy fvsaggregate table to master
 
@@ -94,8 +99,30 @@ CREATE TABLE fvsaggregate AS SELECT * FROM D.trees_fvsaggregate;
 INSERT INTO fvsaggregate SELECT * FROM D.trees_fvsaggregate;
 ```
 
+Identify and remove stands with *any* failures
+```
+create index ix_condrxoff ON trees_fvsaggregate (cond, rx, "offset");
 
-Create indexes
+-- should give max of 273 (21 time periods x 13 climates) good!
+SELECT max(n) 
+FROM (SELECT count(*) as n, cond, rx, "offset" 
+      FROM trees_fvsaggregate
+      GROUP by cond, rx, "offset") t;
+
+-- identify all cond that do not have complete records
+SELECT cond
+FROM (SELECT count(*) as cnt, cond, rx, "offset"
+      FROM trees_fvsaggregate
+      GROUP BY cond, rx, "offset" )
+WHERE cnt < 273
+GROUP BY cond;
+
+-- May be more elegant way to delete them??
+DELETE FROM trees_fvsaggregate
+WHERE cond in (25619, 50225, 55988);
+```
+
+* Create other indexes
 ```
 CREATE INDEX idx_fvsaggregate_var ON fvsaggregate (var);
 CREATE INDEX idx_fvsaggregate_year ON fvsaggregate (year);
