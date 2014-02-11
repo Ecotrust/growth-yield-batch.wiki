@@ -195,26 +195,20 @@ for i in *_stands_rx.csv; do echo $i; csv2sqlite $i ../master.sqlite optimalrx; 
 
 ## Query it
 
-Query sqlite db (this is slow, need to optimize indexes)
+Join the fvs_stands results with the optimal rxs
 ```
- CREATE TABLE try1 AS
-        SELECT fvs.year as year, fvs.climate as climate,
-                sum(calc_carbon) as carbon, sum(after_total_ft3) as volume,
-                sum(removed_merch_bdft) as timber, avg(FIREHZD) as fire,
-                avg(NSONEST) as owl
-                -- todo sum(NSONEST + acres)
-        FROM fvsaggregate AS fvs
-        JOIN optimalrx AS opt
-        ON fvs.cond = opt.stand
-        -- todo join with stands to get acres
-        WHERE calc_carbon IS NOT NULL
-        AND opt.rx = fvs.rx
-        AND opt.offset = fvs.offset
-        GROUP BY fvs.year, fvs.climate
+create index ix_optimalrx_all ON optimalrx (stand, rx, "offset", climate);
+
+SELECT s.year, s.climate as climate,
+                sum(carbon) as carbon, sum(timber) as timber, sum(owl) as owl, sum(cost) as cost
+    FROM fvs_stands as s
+    JOIN optimalrx as o
+    ON s.standid = o.stand
+    AND s.rx = o.rx
+    AND s.offset = o.offset
+    AND s.climate = o.climate
+    GROUP BY s.year, s.climate;
 ```
 
 Output to csv and graph in R
-```
-d <- read.csv("output.csv")
-ggplot(data=d, aes(x=year, y=carbon, group=climate, color=climate)) + geom_line()
-```
+
