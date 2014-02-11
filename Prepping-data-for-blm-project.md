@@ -99,7 +99,7 @@ CREATE TABLE fvsaggregate AS SELECT * FROM D.trees_fvsaggregate;
 INSERT INTO fvsaggregate SELECT * FROM D.trees_fvsaggregate;
 ```
 
-Identify and remove stands with *any* failures
+* Identify and remove stands with *any* failures
 ```
 create index ix_condrxoff ON trees_fvsaggregate (cond, rx, "offset");
 
