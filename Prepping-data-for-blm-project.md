@@ -101,25 +101,28 @@ INSERT INTO fvsaggregate SELECT * FROM D.trees_fvsaggregate;
 
 * Identify and remove stands with *any* failures
 ```
-create index ix_condrxoff ON trees_fvsaggregate (cond, rx, "offset");
+create index ix_condrxoff ON fvsaggregate (cond, rx, "offset");
 
 -- should give max of 273 (21 time periods x 13 climates) good!
 SELECT max(n) 
 FROM (SELECT count(*) as n, cond, rx, "offset" 
-      FROM trees_fvsaggregate
+      FROM fvsaggregate
       GROUP by cond, rx, "offset") t;
 
 -- identify all cond that do not have complete records
 SELECT cond
 FROM (SELECT count(*) as cnt, cond, rx, "offset"
-      FROM trees_fvsaggregate
+      FROM fvsaggregate
       GROUP BY cond, rx, "offset" )
 WHERE cnt < 273
 GROUP BY cond;
 
 -- May be more elegant way to delete them??
-DELETE FROM trees_fvsaggregate
-WHERE cond in (25619, 50225, 55988);
+DELETE FROM fvsaggregate
+WHERE cond in ("4411", "5506", "5785", "30040", "48743", "48844", "48849", "49974", "52621", "52721", "52965", "53299", "53370", "57282");
+
+-- dont need this anymore
+DROP index ix_condrxoff;
 ```
 
 * Create other indexes
