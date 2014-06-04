@@ -71,10 +71,14 @@ unbuffer python ~/src/growth-yield-batch/scripts/blm/prep_gyb.py <batch> | tee <
 
 ## Run Growth&Yield Batch
 
-Within the batch project directory (e.g. `./<batch>/`) there should already be a cond directory. Next, create an `rx` directory and copy over from allrxs. Don't forget the `rx\includes` directory
+Within the batch project directory (e.g. `./<batch>/`) there should already be a cond directory. Next, copy the entire rx directory over from `projects/BLMClimate/rx` where the master rxs reside for this project.
 
-* build keys
-* batch fvs
+Transfer to ford at /storage/gyb_projects/BLM_Batch1/<batch>
+```
+cd /storage/gyb_projects/BLM_Batch1/<batch>
+build_keys.py --cores=16
+batch_fvs.py --cores=16
+```
 
 ## Post-processing
 
