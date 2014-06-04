@@ -63,15 +63,15 @@ sqlite3 master.sqlite "CREATE INDEX gnn_fcid_idx ON treelist(GNN_FCID);"
 sqlite3 master.sqlite "CREATE INDEX standid_idx ON stands(standid);"
 ```
 
-* Edit and run `blm/prep_gyb.py <batch>` .. where batch is `sample` or `all`
+* Edit and run `blm/prep_gyb.py <batch>` .. where <batch> is `sample..` or `all`
 
 ```
-unbuffer python ~/src/growth-yield-batch/scripts/blm/prep_gyb.py all | tee all.log
+unbuffer python ~/src/growth-yield-batch/scripts/blm/prep_gyb.py <batch> | tee <batch>.log
 ```
 
 ## Run Growth&Yield Batch
 
-within the batch project directory, create an `rx` directory and copy over from allrxs. Don't forget the `rx\includes` directory
+Within the batch project directory (e.g. `./<batch>/`) there should already be a cond directory. Next, create an `rx` directory and copy over from allrxs. Don't forget the `rx\includes` directory
 
 * build keys
 * batch fvs
