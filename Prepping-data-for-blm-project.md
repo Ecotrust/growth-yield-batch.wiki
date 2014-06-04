@@ -73,6 +73,8 @@ unbuffer python ~/src/growth-yield-batch/scripts/blm/prep_gyb.py <batch> | tee <
 
 Within the batch project directory (e.g. `./<batch>/`) there should already be a cond directory. Next, copy the entire rx directory over from `projects/BLMClimate/rx` where the master rxs reside for this project.
 
+Edit `config.json` accordingly.
+
 Transfer to ford at /storage/gyb_projects/BLM_Batch1/<batch>
 ```
 cd /storage/gyb_projects/BLM_Batch1/<batch>
