@@ -26,10 +26,11 @@ Compile
 ```
 make clean
 
-make FVSpnc && make FVSwcc && make FVSecc && make FVSbmc && make FVScac && make FVSsoc && make FVSncc && sudo cp FVSpnc FVSwcc FVSecc FVSbmc FVScac FVSsoc FVSncc /usr/local/bin/
-```
-
-or if you want to compile everything blazing fast on multicores
-```
-make -j 32 && sudo cp FVS*c /usr/local/bin
+cd FVSwcc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
+cd FVSpnc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
+cd FVSbmc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
+cd FVScac_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
+cd FVSncc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
+cd FVSsoc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
+cd FVSecc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
 ```
