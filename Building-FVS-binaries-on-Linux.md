@@ -25,6 +25,9 @@ cmake -G"Unix Makefiles" .
 
 Compile
 ```
+
+# THIS SHOULD WORK BUT THE RESULTING BINARIES BEHAVE POORLY and crash in odd places
+# The only difference is that the cmake technique is linked to shared libs
 cd FVSwcc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
 cd FVSpnc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
 cd FVSbmc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
@@ -32,4 +35,9 @@ cd FVScac_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
 cd FVSncc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
 cd FVSsoc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
 cd FVSecc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
+
+# DO THIS INSTEAD
+# using the traditional makefile builds them with static linked libs
+# this works better for whatever reason
+make -j 32 && sudo cp FVS*c /usr/local/bin/
 ```
