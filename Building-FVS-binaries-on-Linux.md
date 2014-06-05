@@ -19,13 +19,12 @@ file(GLOB tobuild FVS*_sourceList.txt)
 
 Build the makefiles
 ```
+rm -rf *_CmakeDir
 cmake -G"Unix Makefiles" .
 ```
 
 Compile
 ```
-make clean
-
 cd FVSwcc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
 cd FVSpnc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
 cd FVSbmc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
