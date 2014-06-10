@@ -222,7 +222,7 @@ python /e/git/growth-yield-batch/scripts/csv2sqlite.py __stands_rx.csv master.sq
 ```
 OR
 ```
-for i in *_stands_rx.csv; do echo $i; csv2sqlite $i ../master.sqlite optimalrx; done
+for i in *_stands_rx.csv; do echo $i; csv2sqlite $i ./master.sqlite optimalrx; done
 ```
 
 
@@ -241,6 +241,12 @@ SELECT s.year, s.climate as climate,
     AND s.offset = o.offset
     AND s.climate = o.climate
     GROUP BY s.year, s.climate;
+```
+
+Alternatively, the same information can be output by the scheduler into a csv and used directly
+
+```
+csv2sqlite results.csv master.sqlite results
 ```
 
 Output to csv and graph in R
