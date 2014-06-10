@@ -182,23 +182,26 @@ TODO
 drop table fvs_stands;
 
 create table fvs_stands as 
-	select  
-		total_stand_carbon * acres as carbon,
-		removed_merch_bdft * acres / 1000.0 as timber,
-		NSONEST * acres as owl,
-		(CASE WHEN FIREHZD > 3 THEN acres ELSE 0 END) as fire,
-		removed_merch_bdft * slope * acres / 1000.0 as cost, -- OK as proxy
-	    year,
-	    standid,
+    select  
+        total_stand_carbon * acres as carbon,
+        removed_merch_bdft * acres / 1000.0 as timber,
+        NSONEST * acres as owl,
+        (CASE WHEN FIREHZD > 3 THEN acres ELSE 0 END) as fire,
+        removed_merch_bdft * slope * acres / 1000.0 as cost, -- OK as proxy
+        year,
+        standid,
+        variant,
+        district,
+        mgmtgrp,
         fvs.rx as rx,
         "offset",
-	    climate,
-	    acres
-	from fvsaggregate fvs
-	join stands as s
-	on s.standid = fvs.cond
-	WHERE fvs.total_stand_carbon is not null -- should remove any blanks
-	ORDER BY standid, year; 
+    climate,
+    acres
+    from fvsaggregate fvs
+    join stands as s
+    on s.standid = fvs.cond
+    WHERE fvs.total_stand_carbon is not null -- should remove any blanks
+    ORDER BY standid, year; 
 
 -- add indexes for year and climate
 create index ix_fvs_stands_rxoff ON fvs_stands (rx, "offset");
