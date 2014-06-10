@@ -94,9 +94,12 @@ Keep going and debugging until you can ensure that the remaining plots simply ar
 
 ```
 sqlite3 master.sqlite
-ATTACH 'PN1A/final/data.db' AS D; 
+ATTACH '<batch>/final/data.db' AS D; 
 -- confirm
 .databases
+
+-- Drop table (if it already exists)
+DROP TABLE fvsaggregate;
 
 -- Create the table
 CREATE TABLE fvsaggregate AS SELECT * FROM D.trees_fvsaggregate;
