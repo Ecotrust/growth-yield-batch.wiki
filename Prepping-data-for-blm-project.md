@@ -249,4 +249,17 @@ Alternatively, the same information can be output by the scheduler into a csv an
 csv2sqlite results.csv master.sqlite results
 ```
 
+Acres of land under each mgmt
+```
+SELECT o.rx, s.climate, sum(s.acres), count(s.acres)
+    FROM fvs_stands as s
+    JOIN optimalrx as o
+    ON s.standid = o.stand
+    AND s.rx = o.rx
+    AND s.offset = o.offset
+    AND s.climate = o.climate
+    WHERE s.year = 2013
+    GROUP BY o.rx, s.climate;
+```
+
 Output to csv and graph in R
