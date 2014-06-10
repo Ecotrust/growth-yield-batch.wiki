@@ -90,11 +90,25 @@ batch_fvs.py --cores=16
 
 Keep going and debugging until you can ensure that the remaining plots simply are not valid.
 
+* (OPTIONAL) Put the master db on RAM disk to make IO super-fast
+
+```
+sudo mkdir /mnt/ramdisk
+sudo mount -t tmpfs -o size=50G tmpfs /mnt/ramdisk
+cp master.sqlite /mnt/ramdisk
+cp <batch>/final/data.db /mnt/ramdisk
+cd /mnt/ramdisk
+```
 * copy fvsaggregate table to master
 
 ```
-sqlite3 master.sqlite
-ATTACH '<batch>/final/data.db' AS D; 
+$ sqlite3 master.sqlite
+```
+
+```
+-- data.db is in <batch>/final/data.db or at /mnt/ramdisk if applicable
+ATTACH 'data.db' AS D; 
+
 -- confirm
 .databases
 
