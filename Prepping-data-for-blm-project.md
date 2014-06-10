@@ -212,9 +212,11 @@ create index ix_fvs_stands_all ON fvs_stands (standid, rx, "offset", climate);
 
 * Copy `harvest-scheduler/examples/schedule_blm.py` to your local dir and modify accordingly
 
-Run it, "calibrate" it, rinse, repeat
+Run it, "calibrate" it, rinse, repeat. 
 
-copy optimal rxs to sqlite
+*HINT: you can run the scheduler once on the server and transfer the `cache*` files to run in a graphical environment in order to view the realtime graph.
+
+When scheduling is completed, copy optimal rxs to sqlite
 ```
 python /e/git/growth-yield-batch/scripts/csv2sqlite.py __stands_rx.csv master.sqlite optimalrx
 ```
