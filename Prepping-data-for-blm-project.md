@@ -126,7 +126,7 @@ INSERT INTO fvsaggregate SELECT * FROM D.trees_fvsaggregate;
 ```
 create index ix_condrxoff ON fvsaggregate (cond, rx, "offset");
 
--- should give max of 273 (21 time periods x 13 climates) good!
+-- should give max of 189 (21 time periods x 9 climates) good!
 SELECT max(n) 
 FROM (SELECT count(*) as n, cond, rx, "offset" 
       FROM fvsaggregate
