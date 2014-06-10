@@ -186,7 +186,7 @@ create table fvs_stands as
 		total_stand_carbon * acres as carbon,
 		removed_merch_bdft * acres / 1000.0 as timber,
 		NSONEST * acres as owl,
-                (CASE WHEN FIREHZD > 3 THEN acres ELSE 0 END) as fire,
+		(CASE WHEN FIREHZD > 3 THEN acres ELSE 0 END) as fire,
 		removed_merch_bdft * slope * acres / 1000.0 as cost, -- OK as proxy
 	    year,
 	    standid,
@@ -239,4 +239,3 @@ SELECT s.year, s.climate as climate,
 ```
 
 Output to csv and graph in R
-
