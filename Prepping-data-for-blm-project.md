@@ -186,7 +186,8 @@ drop table fvs_stands;
 create table fvs_stands as 
     select  
         total_stand_carbon * acres as carbon,
-        removed_merch_bdft * acres / 1000.0 as timber,
+        removed_merch_bdft * acres / 1000.0 as timber, -- mbf
+        after_merch_bdft * acres / 1000.0 as standing, --mbf
         NSONEST * acres as owl,
         (CASE WHEN FIREHZD > 3 THEN acres ELSE 0 END) as fire,
         removed_merch_bdft * slope * acres / 1000.0 as cost, -- OK as proxy
@@ -197,8 +198,8 @@ create table fvs_stands as
         mgmtgrp,
         fvs.rx as rx,
         "offset",
-    climate,
-    acres
+        climate,
+        acres
     from fvsaggregate fvs
     join stands as s
     on s.standid = fvs.cond
