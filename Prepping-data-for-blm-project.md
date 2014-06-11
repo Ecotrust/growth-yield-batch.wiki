@@ -222,7 +222,7 @@ Run it, "calibrate" it, rinse, repeat.
 
 When scheduling is completed, copy optimal rxs to sqlite
 ```
-for i in *_stands_rx.csv; do 
+for i in results/*_stands_rx.csv; do 
  echo $i
  python /home/mperry/src/growth-yield-batch/scripts/csv2sqlite.py $i ../master.sqlite optimalrx
 done
