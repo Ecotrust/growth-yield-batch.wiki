@@ -1,3 +1,5 @@
+**NOTE: All scripts for the BLM project can be found in `growth-yield-batch/scripts/blm`. There may be other copies on other machines but this is the authoritative source**
+
 ## Initial Prep
 
 * Using QGIS, Export shp to sqlite as stands_orig.sqlite
