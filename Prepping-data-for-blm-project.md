@@ -212,7 +212,7 @@ create index ix_fvs_stands_all ON fvs_stands (standid, rx, "offset", climate);
 
 *Important note: the scheduler only optimizes on a single climate scenario*
 
-* Copy `harvest-scheduler/examples/schedule_blm.py` to your local dir and modify accordingly
+* Copy `growth-yield-batch/scripts/blm/schedule_blm.py` to your local dir and modify accordingly
 
 Run it, "calibrate" it, rinse, repeat. 
 
