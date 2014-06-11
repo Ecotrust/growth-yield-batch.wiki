@@ -191,6 +191,7 @@ create table fvs_stands as
         NSONEST * acres as owl,
         (CASE WHEN FIREHZD > 3 THEN acres ELSE 0 END) as fire,
         removed_merch_bdft * slope * acres / 1000.0 as cost, -- OK as proxy
+        fortype,
         year,
         standid,
         variant,
