@@ -224,7 +224,7 @@ When scheduling is completed, copy optimal rxs to sqlite
 ```
 for i in results/*_stands_rx.csv; do 
  echo $i
- python /home/mperry/src/growth-yield-batch/scripts/csv2sqlite.py $i ../master.sqlite optimalrx
+ python /home/mperry/src/growth-yield-batch/scripts/csv2sqlite.py $i ../../master.sqlite optimalrx
 done
 ```
 
@@ -254,7 +254,7 @@ csv2sqlite results.csv master.sqlite results
 
 Acres of land under each mgmt
 ```
-SELECT o.rx, s.climate, sum(s.acres), count(s.acres)
+SELECT o.rx as rx, s.climate as climate, sum(s.acres) as acres, count(s.acres) as num
     FROM fvs_stands as s
     JOIN optimalrx as o
     ON s.standid = o.stand
