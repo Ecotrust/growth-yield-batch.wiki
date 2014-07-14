@@ -191,6 +191,10 @@ create table fvs_stands as
         NSONEST * acres as owl,
         (CASE WHEN FIREHZD > 3 THEN acres ELSE 0 END) as fire,
         removed_merch_bdft * slope * acres / 1000.0 as cost, -- OK as proxy
+        removed_total_ft3 * acres as removed_vol, -- per period
+        accretion * acres * 5 as accretion_vol, -- annual
+        mortality * acres * 5 as mortality_vol, -- annual
+        start_total_ft3 * acres as start_vol, -- per period
         fortype,
         year,
         standid,
@@ -204,8 +208,8 @@ create table fvs_stands as
     from fvsaggregate fvs
     join stands as s
     on s.standid = fvs.cond
-    WHERE fvs.total_stand_carbon is not null -- should remove any blanks
-    ORDER BY standid, year; 
+    where fvs.total_stand_carbon is not null -- should remove any blanks
+    ORDER BY standid, year;
 
 -- add indexes for year and climate
 create index ix_fvs_stands_rxoff ON fvs_stands (rx, "offset");
