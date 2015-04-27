@@ -4,6 +4,8 @@
 
 # dev setup
 ```
+cp Vagrantfile.template Vagrantfile
+[edit Vagrantfile]
 vagrant up
 fab dev restart_services
 ```
