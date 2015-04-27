@@ -4,13 +4,21 @@
 
 # dev setup
 ```
+vagrant box add "hashicorp/precise32" //If you haven't yet
 cp Vagrantfile.template Vagrantfile
 [edit Vagrantfile]
-* point config.vm.synced_folder at where you cloned the repo
-* comment out the "aws" provider stuff
-* save
+ * point config.vm.synced_folder at where you cloned the repo
+ * comment out the "aws" provider stuff
+ * save
 vagrant up
-fab dev restart_services
+vagrant ssh
+sudo apt-get update
+sudo apt-get upgrade
+sudo pip install --upgrade "numpy>=1.7.0"
+exit
+vagrant provision
+fab restart_services
+ * Vagrant password is 'vagrant'
 ```
 
 # Data notes
