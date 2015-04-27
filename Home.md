@@ -6,6 +6,9 @@
 ```
 cp Vagrantfile.template Vagrantfile
 [edit Vagrantfile]
+* point config.vm.synced_folder at where you cloned the repo
+* comment out the "aws" provider stuff
+* save
 vagrant up
 fab dev restart_services
 ```
