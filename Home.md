@@ -15,6 +15,10 @@ vagrant ssh
 sudo apt-get update
 sudo apt-get upgrade
 sudo pip install --upgrade "numpy>=1.7.0"
+cd /usr/local/apps/growth-yield-batch/
+cp celeryflower-passwords.template celeryflower-passwords
+vim celeryflower-passwords
+ * update with new username password scheme better than "user" and "pass"
 exit
 vagrant provision
 fab restart_services
