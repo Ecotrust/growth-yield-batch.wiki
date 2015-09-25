@@ -41,3 +41,18 @@ cd FVSecc_CmakeDir && make -j32 && sudo cp FVS*c /usr/local/bin && cd ..
 # this works better for whatever reason
 make -j 32 && sudo cp FVS*c /usr/local/bin/
 ```
+
+Another helpful technique:
+```
+#!/bin/bash
+variants="wc pn ec so nc bm"
+
+for v in $variants; do
+  rm /usr/local/bin/FVS${v}c
+  cd FVS${v}c_CmakeDir
+  make clean
+  make -j8
+  ln -s $(pwd)/FVS${v}c /usr/local/bin/FVS${v}c
+  cd ..
+done
+```
