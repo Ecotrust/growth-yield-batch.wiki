@@ -2,7 +2,7 @@
 sudo apt-get install gfortran cmake unixodbc-dev subversion
 cd /usr/local/src
 
-svn checkout https://open-fvs.googlecode.com/svn open-fvs
+svn checkout https://svn.code.sf.net/p/open-fvs/code open-fvs
 cd open-fvs/trunk/bin
 ```
 
