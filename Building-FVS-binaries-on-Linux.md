@@ -12,8 +12,7 @@ If you already have open-fvs installed and just need to update the source code, 
 ```
 svn update open-fvs
 ```
-
-Now move into the folder to start creating the makefiles:
+Now move into the directory where the FVS binaries are to create the makefiles:
 ```
 cd open-fvs/trunk/bin
 ```
