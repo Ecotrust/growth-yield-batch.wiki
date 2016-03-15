@@ -1,17 +1,21 @@
-If you are doing a fresh install of FVS:
+If you are doing a fresh install of FVS, first get your dependencies covered:
 
 ```
 sudo apt-get install gfortran cmake unixodbc-dev subversion
 cd /usr/local/src
-
+```
+Then check-out the open-fvs source-code:
+```
 svn checkout https://svn.code.sf.net/p/open-fvs/code open-fvs
-cd open-fvs/trunk/bin
 ```
 If you already have open-fvs installed and just need to update the source code, use:
-
 ```
-cd /usr/local/src
 svn update open-fvs
+```
+
+Now move into the folder to start creating the makefiles:
+```
+cd open-fvs/trunk/bin
 ```
 
 *Optional*: EDIT `makefile`
